@@ -2,13 +2,13 @@
 
 > **Status:** IN PROGRESS — Fases 1-4 of section 8 are already implemented and committed (see per-phase status there). Fases 5-6 pending. The plan is considered approved by the continued execution of its phases in order; this document is no longer purely speculative design.
 > **For:** human review → then, if approved, execution by Claude Code in phases (section 8).
-> **Replaces in intent (not in file) the:** attempted restructuring into `shared/` + `tools/claude/` + `tools/cursor/` with codegen documented in `docs/RESTRUCTURE-2026-06.md` and evaluated in `docs/PLAN-VS-REALIDAD-2026-07.md`. This plan picks the underlying idea back up (SSOT + adapters) but corrects the concrete reasons it was rejected (see section 7).
+> **Replaces in intent (not in file) the:** attempted restructuring into `shared/` + `tools/claude/` + `tools/cursor/` with codegen documented in `docs/history/RESTRUCTURE-2026-06.md` and evaluated in `docs/history/PLAN-VS-REALIDAD-2026-07.md`. This plan picks the underlying idea back up (SSOT + adapters) but corrects the concrete reasons it was rejected (see section 7).
 
 ---
 
 ## 0. Problem summary and guiding principle
 
-Today the setup is **Claude-only functional**: 12 agents + 12 skills + hooks + scripts live in `global/` (→ `~/.claude/`) and `per-repo/` (→ each project). Cursor gets a fraction — `AGENTS.md`, `.mcp.json`, `.cursor/rules/*.mdc` maintained **by hand in parallel** to `.claude/rules/*.md` — and they've already shown real drift (`docs/RESTRUCTURE-2026-06.md`, e.g. `backend.md` vs `backend.mdc`).
+Today the setup is **Claude-only functional**: 12 agents + 12 skills + hooks + scripts live in `global/` (→ `~/.claude/`) and `per-repo/` (→ each project). Cursor gets a fraction — `AGENTS.md`, `.mcp.json`, `.cursor/rules/*.mdc` maintained **by hand in parallel** to `.claude/rules/*.md` — and they've already shown real drift (`docs/history/RESTRUCTURE-2026-06.md`, e.g. `backend.md` vs `backend.mdc`).
 
 The request now is explicit: it's not just about "adding Cursor," but about getting the setup ready so that **adding the next tool (Windsurf, Copilot, Codex CLI, Gemini CLI, whatever)** is a low-cost task, without duplicating content and without redoing the architecture every time.
 
@@ -17,7 +17,7 @@ The request now is explicit: it's not just about "adding Cursor," but about gett
 - The **knowledge** (what each agent does, what each skill knows, what rules govern `src/api/`, what the secret-blocking hook does) is written **once**, in a tool-agnostic format, in a central `registry/`.
 - The **presentation** (is the file called `.claude/rules/backend.md` or `.cursor/rules/backend.mdc`? is the agent a real subagent or a condensed paragraph inside `AGENTS.md`?) is the responsibility of a small, isolated **per-tool adapter** that declares its capabilities and renders the knowledge into the format that tool understands — **at the moment a repo is enabled, not before, and never committed as a generated tree in this repo.**
 
-This is the same lesson `docs/RESTRUCTURE-2026-06.md` already taught (generate `.mdc` on the fly, don't version it) — this plan generalizes it to **every** artifact (agents, skills, rules, hooks, MCP) and to **any** future tool, not just Cursor's rules.
+This is the same lesson `docs/history/RESTRUCTURE-2026-06.md` already taught (generate `.mdc` on the fly, don't version it) — this plan generalizes it to **every** artifact (agents, skills, rules, hooks, MCP) and to **any** future tool, not just Cursor's rules.
 
 ---
 
@@ -82,7 +82,7 @@ AI-Setup/
 └── plan.md                           # kept as a historical record (already has a "superseded" note)
 ```
 
-**What does NOT exist in this tree and why:** there is no `tools/cursor/global/agents/` or any other **generated and committed** subtree inside `AI-Setup`. Anything an adapter produces (a `.mdc`, a Cursor Custom Mode, a condensed `AGENTS.md` for Copilot) is written **directly into the target repo** (or into `~/.cursor/`, `~/.claude/`, etc. for global scope) when `enable-repo.sh` / `install-global.sh` runs. There is never a generated artifact living in this repo waiting to go stale. This is exactly the lesson from `docs/RESTRUCTURE-2026-06.md`, generalized.
+**What does NOT exist in this tree and why:** there is no `tools/cursor/global/agents/` or any other **generated and committed** subtree inside `AI-Setup`. Anything an adapter produces (a `.mdc`, a Cursor Custom Mode, a condensed `AGENTS.md` for Copilot) is written **directly into the target repo** (or into `~/.cursor/`, `~/.claude/`, etc. for global scope) when `enable-repo.sh` / `install-global.sh` runs. There is never a generated artifact living in this repo waiting to go stale. This is exactly the lesson from `docs/history/RESTRUCTURE-2026-06.md`, generalized.
 
 ---
 
@@ -145,7 +145,7 @@ The prior decision said "the 12 subagents are intentionally exclusive to Claude 
 
 **Why does the render engine (`lib/render.mjs` + `lib/condense.mjs`) get justified this time, if codegen was rejected last time?**
 
-Concrete difference from what was rejected in `docs/RESTRUCTURE-2026-06.md`:
+Concrete difference from what was rejected in `docs/history/RESTRUCTURE-2026-06.md`:
 
 1. **It doesn't generate and commit a tree in this repo.** It generates directly in the target repo/machine, on every run of `enable-repo.sh`/`install-global.sh` — nothing can go "stale" because there's no persistent copy being compared against the SSOT; it's always regenerated from scratch (idempotent, overwrites cleanly, same as `generate_cursor_rule()` already does today).
 2. **It doesn't add heavy dependencies.** `lib/frontmatter.sh` follows the same standard already used to reject `gray-matter`: frontmatter parsing with `grep`/`sed`/`awk`, or, if using Node, with no external dependencies (simple regex, already the style of `per-repo/scripts/*.js`).
@@ -226,7 +226,7 @@ For each requested tool:
 
 ### 5.3 `bin/install-global.sh` — what "global" means, tool by tool
 
-**This section was under-specified in the plan's previous version** (it assumed "agents and skills go to `~/.claude/`, `~/.cursor/`, etc." as if the mechanism were symmetric across tools). It isn't. Each tool's real behavior was investigated before assuming anything — the same standard `docs/RESTRUCTURE-2026-06.md` already forced ("don't assume artifacts are missing without checking the filesystem first"), now applied to "don't assume a global scope exists without checking the tool first":
+**This section was under-specified in the plan's previous version** (it assumed "agents and skills go to `~/.claude/`, `~/.cursor/`, etc." as if the mechanism were symmetric across tools). It isn't. Each tool's real behavior was investigated before assuming anything — the same standard `docs/history/RESTRUCTURE-2026-06.md` already forced ("don't assume artifacts are missing without checking the filesystem first"), now applied to "don't assume a global scope exists without checking the tool first":
 
 | Artifact | Claude Code | Cursor |
 |---|---|---|
@@ -276,7 +276,7 @@ This directly answers requirement 5: no tool receives the full content of all 12
 
 ## 7. What's explicitly dropped (and why)
 
-Learning from `docs/RESTRUCTURE-2026-06.md`:
+Learning from `docs/history/RESTRUCTURE-2026-06.md`:
 
 | Dropped | Why |
 |---|---|
@@ -316,7 +316,7 @@ Each phase leaves the repo in a functional, verifiable state — the current Cla
 - Create `tools/cursor/capabilities.yaml` (agents: custom-mode, rules: native-mdc, skills: reference, hooks: none, mcp: native).
 - Create `tools/cursor/adapt/rule-to-mdc.sh` (generalizes the already-validated bash function from the previous attempt — no new dependencies).
 - Create `tools/cursor/adapt/agent-to-mode.sh` (full canonical agent body → a Cursor Custom Mode, one file per agent).
-- **Verification:** enable a test repo with only `--tools cursor` and confirm `.cursor/rules/*.mdc` matches the source `.md` byte-for-byte (the same verification standard already used in `docs/RESTRUCTURE-2026-06.md`), and that all 12 Custom Modes exist with full content.
+- **Verification:** enable a test repo with only `--tools cursor` and confirm `.cursor/rules/*.mdc` matches the source `.md` byte-for-byte (the same verification standard already used in `docs/history/RESTRUCTURE-2026-06.md`), and that all 12 Custom Modes exist with full content.
 
 ### Fase 4 — Condensation engine + first tier-C tool (Copilot)
 **Status: ✅ Done** (commits `f049a32` tier frontmatter, `aef123b` engine + adapter). End-to-end verified on a test repo: real output of 119 lines for this repo's `registry/` (under the 200 budget, no trimming needed), all 12 agent names and 11 skill names present, the 4 critical rules from `registry/templates/AGENTS.md` copied byte-for-byte, and correct trim-cascade degradation tested with an artificial 40-line budget (collapses to a summary but never omits a name).
@@ -335,7 +335,7 @@ Each phase leaves the repo in a functional, verifiable state — the current Cla
 - Regenerate `docs/tool-compatibility.md` so it's 1:1 with `tools/*/capabilities.yaml` (prevents it from drifting from reality again, like happened with `.mdc` vs `.md`).
 - Extend `docs/context-budget.md` with the tiers table (section 6).
 - Update `README.md`/`USAGE.md` with the new structure and the single `enable-repo.sh` command.
-- Mark the original `plan.md` and `docs/RESTRUCTURE-2026-06.md` as historical context, linked from this document (already done).
+- Mark the original `plan.md` and `docs/history/RESTRUCTURE-2026-06.md` as historical context, linked from this document (already done).
 
 ---
 
@@ -348,4 +348,4 @@ Each phase leaves the repo in a functional, verifiable state — the current Cla
 - [ ] Adding a new tool requires no changes to `registry/`, `lib/`, or other adapters — only `tools/<new>/`. (Fase 5 — `enable-repo.sh` doesn't yet generalize the loop over `tools/*/capabilities.yaml`; today each adapter is invoked separately.)
 - [x] The current Claude-only pipeline keeps working the same way at every phase (no regression). (Verified in Fase 3: `.claude/rules/*.md` generated by `setup-repo.sh` identical to before the migration to `registry/`.)
 - [ ] `docs/context-budget.md` documents the 3 tiers and the deterministic trimming criteria. (Fase 6.)
-- [x] `plan.md` and `docs/RESTRUCTURE-2026-06.md` remain as a historical record, not deleted.
+- [x] `plan.md` and `docs/history/RESTRUCTURE-2026-06.md` remain as a historical record, not deleted.

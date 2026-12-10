@@ -11,7 +11,7 @@
 > - No borres nada sin moverlo a `docs/archive/` primero.
 > - Si una tarea requiere una decisión de producto que no está resuelta aquí, **detente y pregunta**
 >   en lugar de asumir.
-> - Antes de empezar, lee `README.md`, `USAGE.md`, `docs/AI-SETUP-PLAN-v2.md`,
+> - Antes de empezar, lee `README.md`, `USAGE.md`, `docs/plans/AI-SETUP-PLAN-v2.md`,
 >   `tools/*/capabilities.yaml` y `lib/condense.mjs` para tener el estado real.
 
 ---
@@ -25,7 +25,7 @@ refactor rompió algo.
 
 ### 0.1 Auditoría del estado real
 
-Genera `docs/AUDIT-v3.md` con:
+Genera `docs/history/AUDIT-v3.md` con:
 
 - Inventario de `registry/agents/*.md`: nombre, frontmatter, tamaño en tokens
   aproximados, y si el contenido menciona stacks hardcodeados (NestJS, FastAPI,
@@ -38,7 +38,7 @@ Genera `docs/AUDIT-v3.md` con:
 - Cualquier discrepancia entre `tools/*/capabilities.yaml` y la tabla de portabilidad
   del README.
 
-**Aceptación:** `docs/AUDIT-v3.md` existe y la tabla de agentes/skills incluye tamaño
+**Aceptación:** `docs/history/AUDIT-v3.md` existe y la tabla de agentes/skills incluye tamaño
 por archivo.
 
 ### 0.2 Suite de smoke tests
@@ -453,7 +453,7 @@ Fase 0  →  Fase 1  →  Fase 2  →  Fase 3  →  Fase 4  →  Fase 5  →  [F
 ### Fase 0 — 2026-08-24
 
 - Rama: `feat/v3-fase-0-baseline`. PR: [#7](https://github.com/dquancruz/AI-Setup/pull/7).
-- 0.1: `docs/AUDIT-v3.md` creado. Único hallazgo real (no solo consistencia interna):
+- 0.1: `docs/history/AUDIT-v3.md` creado. Único hallazgo real (no solo consistencia interna):
   `install.sh`/`setup-repo.sh` coinciden con la tabla del README (verificado ahora
   de forma continua vía bats, no solo por lectura manual). `capabilities.yaml` es
   internamente consistente entre los tres tools, pero comparte con el README y
@@ -557,7 +557,7 @@ Fase 0  →  Fase 1  →  Fase 2  →  Fase 3  →  Fase 4  →  Fase 5  →  [F
   corregida su fila de ❌ a 🟡 (soporte existe, este repo no renderiza a su
   path todavía). Añadido `## Verification log` a `docs/tool-compatibility.md`
   con fecha + fuente por afirmación re-verificada esta Fase — la tabla no
-  tenía NINGUNA fecha antes (hallazgo de `docs/AUDIT-v3.md`).
+  tenía NINGUNA fecha antes (hallazgo de `docs/history/AUDIT-v3.md`).
   **Desviación de alcance:** el criterio de aceptación pide fecha de
   verificación en *cada celda* de la tabla; solo se re-verificaron en fuente
   viva las dos afirmaciones que el propio texto de la Fase nombraba (hooks

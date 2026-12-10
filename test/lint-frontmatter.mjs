@@ -12,7 +12,7 @@
 //
 // "The format's limit" — Claude Code's own SKILL.md frontmatter contract:
 // `name` <= 64 chars, `description` <= 1024 chars. Not documented anywhere
-// in this repo (checked before writing this script — see docs/AUDIT-v3.md),
+// in this repo (checked before writing this script — see docs/history/AUDIT-v3.md),
 // so the limits are hardcoded here with this comment as the citation. If
 // Anthropic changes the contract, update NAME_MAX_LEN / DESCRIPTION_MAX_LEN.
 //

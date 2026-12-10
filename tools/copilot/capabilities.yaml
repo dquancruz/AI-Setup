@@ -1,7 +1,7 @@
 # tools/copilot/capabilities.yaml
 #
 # Documents what this setup materializes for GitHub Copilot — tier C
-# (docs/AI-SETUP-PLAN-v2.md section 2.2): a single always-loaded instructions
+# (docs/plans/AI-SETUP-PLAN-v2.md section 2.2): a single always-loaded instructions
 # file, no native agent/skill concept, no conditional loading. Nothing under
 # tools/copilot/ is a generated tree committed to this repo — the rendered
 # .github/copilot-instructions.md is written into the TARGET repo by
@@ -70,7 +70,7 @@ mcp:
   path: null
   global_scope: unsupported
 
-context_tier: C                   # see docs/AI-SETUP-PLAN-v2.md section 6 — no conditional loading, all-or-nothing
+context_tier: C                   # see docs/plans/AI-SETUP-PLAN-v2.md section 6 — no conditional loading, all-or-nothing
 
 # GitHub's own documented constraint on copilot-instructions.md, found verbatim in the prompt GitHub recommends
 # for auto-generating this file (docs.github.com, "Asking Copilot cloud agent to generate a copilot-instructions.md

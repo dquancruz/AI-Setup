@@ -333,7 +333,7 @@ echo -e "${GREEN}✅ Rules copied to .claude/rules/${NC}"
 # registry/rules/*.md is the only source of truth — the .mdc files are
 # rendered fresh on every run, never hand-maintained, so they cannot drift
 # from registry/rules/ the way the old per-repo/.cursor/rules/*.mdc did
-# (see docs/RESTRUCTURE-2026-06.md).
+# (see docs/history/RESTRUCTURE-2026-06.md).
 echo -e "${BLUE}Generating .cursor/rules/ from registry/rules/...${NC}"
 mkdir -p "$TARGET_DIR/.cursor/rules"
 bash "$SETUP_DIR/tools/cursor/adapt/rule-to-mdc.sh" "$SETUP_DIR/registry/rules" "$TARGET_DIR/.cursor/rules"
@@ -382,7 +382,7 @@ MANAGED_ONCE+=(".claude/settings.json")
 # ----------------------------------------------------------------------------
 # NOT a symlink/copy of AGENTS.md — that was setup-portability.sh's old
 # behavior and directly contradicted this file's own condensed design
-# (docs/AUDIT-v3.md Fase 0 didn't catch it; found while retiring
+# (docs/history/AUDIT-v3.md Fase 0 didn't catch it; found while retiring
 # setup-portability.sh in Fase 2, see update-plan-aug-2026.md Bitácora).
 # Regenerated unconditionally every run, same as .cursor/rules/.cursor/hooks.json
 # — never hand-edited in a target repo. Needs `node`; degrades to a warning

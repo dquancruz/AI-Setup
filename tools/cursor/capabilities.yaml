@@ -1,7 +1,7 @@
 # tools/cursor/capabilities.yaml
 #
 # Documents what this setup materializes for Cursor. Based on the worked
-# example in docs/AI-SETUP-PLAN-v2.md section 5.1, adjusted to this repo's
+# example in docs/plans/AI-SETUP-PLAN-v2.md section 5.1, adjusted to this repo's
 # real paths/conventions. Nothing under tools/cursor/ is a generated tree
 # committed to this repo — every artifact declared here is rendered fresh
 # into the TARGET repo by tools/cursor/enable.sh / setup-repo.sh, on every
@@ -63,7 +63,7 @@ hooks:
                                     # docs/tool-compatibility.md for the citation and what was checked). This
                                     # entry was "mechanism: none" before that Fase — a stale assumption caught
                                     # by re-verifying against a live source instead of trusting this file's own
-                                    # prior claim (docs/AUDIT-v3.md section 4 flagged it going in).
+                                    # prior claim (docs/history/AUDIT-v3.md section 4 flagged it going in).
                                     # "native-bridge" (not "native"): registry/hooks/*.sh scripts stay Claude
                                     # Code's own contract (JSON on stdin, exit 0/2) — tools/cursor/adapt/
                                     # hook-to-cursor.sh + hook-bridge.sh translate that into Cursor's contract
@@ -90,5 +90,5 @@ mcp:
                                    # documented file — project-level wins on server-name conflict. Wiring this
                                    # into install-global.sh is Fase 5, not implemented by this adapter yet.
 
-context_tier: B                   # see docs/AI-SETUP-PLAN-v2.md section 6
+context_tier: B                   # see docs/plans/AI-SETUP-PLAN-v2.md section 6
 max_instructions_lines: 300
