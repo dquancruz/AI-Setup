@@ -35,7 +35,7 @@ to do with Claude Code's plugin system.
 ## Initial installation (once) — `install.sh` (deprecated)
 
 Kept working for one cycle for anyone not yet on the plugin flow above. Installs **all 13
-agents and all 12 skills unconditionally** — no per-project opt-in — and every re-run creates a
+agents and all 13 skills unconditionally** — no per-project opt-in — and every re-run creates a
 new timestamped backup of whatever was there before instead of just staying in sync.
 
 ```bash
@@ -47,7 +47,7 @@ chmod +x install.sh setup-repo.sh
 
 `install.sh` copies to `~/.claude/` (**global** scope — once per machine, serves any project):
 - `registry/agents/*` → `~/.claude/agents/` (13 agents)
-- `registry/skills/*/` → `~/.claude/skills/` (12 skills in folder format)
+- `registry/skills/*/` → `~/.claude/skills/` (13 skills in folder format)
 
 See the "What goes where" table in [`README.md`](README.md) for the full mapping of each `registry/` folder.
 
@@ -176,7 +176,7 @@ npm run auto-commit -- --help
 
 MCP servers are configured in the repo's `.mcp.json`. Claude Code detects them automatically when opening the project.
 
-See `docs/MCPS-configuracion-completa.md` for detailed installation of each server.
+See `docs/history/MCPS-configuracion-completa.md` for detailed installation of each server.
 
 ## Rules structure
 
@@ -235,7 +235,7 @@ See the repo's `AGENTS.md` for the full decision tree.
 # Install agents/skills — pick ONE:
 /plugin marketplace add dquancruz/AI-Setup   # then, inside Claude Code:
 /plugin install ai-setup-core@ai-setup       # + other packs as needed (preferred)
-./install.sh                                 # all 13 agents + 12 skills, deprecated
+./install.sh                                 # all 13 agents + 13 skills, deprecated
 
 # Repo setup (from the root of the target project) — also handles
 # cross-tool portability (CLAUDE.md, GEMINI.md, .cursor/mcp.json,

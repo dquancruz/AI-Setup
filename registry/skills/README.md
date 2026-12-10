@@ -8,6 +8,7 @@ Skills are in `<name>/SKILL.md` format with standard (Agent Skills) frontmatter.
 registry/skills/
 ├── auto-commit/SKILL.md
 ├── pr-formatter/SKILL.md
+├── pr-review-gate/SKILL.md
 ├── semantic-versioning/SKILL.md
 ├── iot-backend/SKILL.md
 ├── auto-pr/SKILL.md
