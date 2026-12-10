@@ -4,7 +4,7 @@
 # tools/copilot/enable.sh — GitHub Copilot adapter (Fase 4, AI-SETUP-PLAN-v2.md)
 # ============================================================================
 # Same thin-wrapper style as tools/claude/enable.sh and tools/cursor/enable.sh,
-# but Copilot is tier C (docs/AI-SETUP-PLAN-v2.md section 2.2): there is no
+# but Copilot is tier C (docs/plans/AI-SETUP-PLAN-v2.md section 2.2): there is no
 # native agent/skill/rule concept, just one always-loaded instructions file.
 # All the rendering logic lives in lib/condense.mjs (the shared, generic
 # engine — see AI-SETUP-PLAN-v2.md section 6); this script is just the

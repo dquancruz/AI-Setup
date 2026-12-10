@@ -44,5 +44,7 @@ in `registry/` (or in the adapter script that renders it), or the next
 6. If a change needs a product decision this file (or `README.md`/`USAGE.md`)
    doesn't already settle, ask — don't guess and ship it.
 
-See `docs/AI-SETUP-PLAN-v2.md` and `update-plan-aug-2026.md` for the active
-roadmap and the reasoning behind past architectural decisions.
+`docs/README.md` lists every document and keeps the current status and the
+pending work of both plans in one table. See `docs/plans/AI-SETUP-PLAN-v2.md` and
+`docs/plans/update-plan-aug-2026.md` for the reasoning behind past architectural
+decisions. Snapshots go to `docs/history/`, retired code to `docs/archive/`.

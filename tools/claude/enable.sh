@@ -8,7 +8,7 @@
 # so this adapter cannot drift from what install.sh/setup-repo.sh actually do.
 #
 # What "enabling Claude" means today, per tools/claude/capabilities.yaml:
-#   --scope=global -> installs the 12 agents + 12 skills to ~/.claude/
+#   --scope=global -> installs the 13 agents + 13 skills to ~/.claude/
 #                     (delegates to install.sh)
 #   --scope=repo   -> copies scripts, native git hooks (.githooks/), GitHub
 #                     Actions workflows,

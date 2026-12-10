@@ -8,7 +8,7 @@
 # https://cursor.com/docs/hooks 2026-08-24 (see docs/tool-compatibility.md
 # for the full citation and what was checked). This was NOT reflected in
 # tools/cursor/capabilities.yaml or the README's portability table before
-# this Fase — see docs/AUDIT-v3.md section 4.
+# this Fase — see docs/history/AUDIT-v3.md section 4.
 #
 # Design decisions (documented here, same convention as agent-to-mode.sh's
 # header, since some of this isn't 100% pinned by the docs):
@@ -58,7 +58,7 @@
 #    in its own file: `# cursor-fail-closed: true` or `# cursor-fail-closed:
 #    false` — read by this script, never hardcoded per filename (the
 #    per-filename hardcoding in setup-repo.sh's hook-copy step is a drift
-#    risk flagged in docs/AUDIT-v3.md section 3; this script avoids
+#    risk flagged in docs/history/AUDIT-v3.md section 3; this script avoids
 #    repeating that pattern).
 #
 # NOT reachable purely in bash/awk/sed like rule-to-mdc.sh / agent-to-mode.sh
@@ -227,7 +227,7 @@ def build_events(files, claude_event_key, subdir, default_fail_closed, overrides
                 f"hook-to-cursor.sh: WARNING — {subdir}/{name} has no matcher "
                 f"registered in {settings_path} ({claude_event_key}); this hook "
                 f"exists in registry/hooks/ but is not wired up for Claude Code "
-                f"either (see docs/AUDIT-v3.md section 3's drift-risk finding). "
+                f"either (see docs/history/AUDIT-v3.md section 3's drift-risk finding). "
                 f"Skipping it for Cursor too rather than guessing a matcher.",
                 file=sys.stderr,
             )

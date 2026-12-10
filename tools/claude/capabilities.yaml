@@ -2,7 +2,7 @@
 #
 # Documents what Claude Code ALREADY does today via install.sh + setup-repo.sh +
 # setup-portability.sh. This file does not change any behavior — it is the
-# explicit contract that Fase 2 of docs/AI-SETUP-PLAN-v2.md introduces so that
+# explicit contract that Fase 2 of docs/plans/AI-SETUP-PLAN-v2.md introduces so that
 # tools/claude/enable.sh (and, later, a generic bin/enable-repo.sh) can read
 # "what Claude supports" from data instead of hardcoded per-tool logic.
 #
@@ -52,5 +52,5 @@ mcp:
   path: ".mcp.json"                # setup-repo.sh: cp registry/templates/.mcp.json .mcp.json (repo-root)
   global_scope: unsupported        # install.sh does not write any user-level MCP config today
 
-context_tier: A                    # see docs/AI-SETUP-PLAN-v2.md section 6 — full progressive disclosure
+context_tier: A                    # see docs/plans/AI-SETUP-PLAN-v2.md section 6 — full progressive disclosure
 max_instructions_lines: null       # no fixed cap: agents/skills load on demand, not always-in-context

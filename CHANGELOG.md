@@ -4,6 +4,13 @@ History of `AI-Setup` itself (formerly `claude-automation-setup`) — how this t
 
 No version tags exist yet (this repo isn't published/versioned independently), so entries are grouped by milestone rather than SemVer release.
 
+## 2026-12-10 — Docs reorganized and mapped
+
+- **`docs/README.md`**: a map of every document (current, plans, history, archive) and one table with the pending work of both plans (`v3.0.0` tag, re-verifying `tool-compatibility.md`, the generic adapter loop, code reuse, generated compatibility docs, the optional positioning ideas).
+- Moved the plans to `docs/plans/` (`update-plan-aug-2026.md` from the root, `AI-SETUP-PLAN-v2.md`) and the snapshots to `docs/history/` (`AUDIT-v3.md`, the three Nivel 3 documents, the MCP and Husky guides, the 2026-06 restructure and the 2026-07 plan-vs-reality report). File names are unchanged; path references in scripts, adapters, tests and docs were updated. Earlier entries of this changelog keep the old paths.
+- Added a root `AGENTS.md` (and `CLAUDE.md` with `@AGENTS.md`) with the rules for agents working on this repo; `registry/templates/AGENTS.md` is still what target repos get.
+- Fixed stale counts: there are 13 skills since `pr-review-gate` (README, USAGE, `tools/claude/enable.sh`, `registry/skills/README.md`).
+
 ## 2026-08-25 — Fase 3 of `update-plan-aug-2026.md`: packaged as a Claude Code plugin marketplace
 
 - **This repo is now a Claude Code plugin marketplace**: `.claude-plugin/marketplace.json` + `plugins/<pack>/` let anyone run `/plugin marketplace add dquancruz/AI-Setup` then `/plugin install ai-setup-core@ai-setup` instead of `git clone` + `install.sh`. Split the 13 agents / 12 skills into 7 opt-in packs (`ai-setup-core`, `-backend`, `-cloud`, `-frontend`, `-iot`, `-security`, `-jira`) per `registry/packs.yaml`, so a project that never touches IoT or 3D doesn't pay the context-budget cost of `iot-backend-expert` or `immersive-3d`.

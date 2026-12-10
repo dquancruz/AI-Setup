@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-01_
 
-> **📜 Historical snapshot.** This report analyzes the repo's state on the date above (`tools/claude/global/` + `shared/skills/`). That state was replaced that same day by `registry/` (commit `25476d0`, Fase 1 of [`docs/AI-SETUP-PLAN-v2.md`](AI-SETUP-PLAN-v2.md)) — the paths mentioned here no longer exist. Kept as evidence of the evaluation that led to rejecting committed codegen, not as a reference for the current structure.
+> **📜 Historical snapshot.** This report analyzes the repo's state on the date above (`tools/claude/global/` + `shared/skills/`). That state was replaced that same day by `registry/` (commit `25476d0`, Fase 1 of [`docs/AI-SETUP-PLAN-v2.md`](../plans/AI-SETUP-PLAN-v2.md)) — the paths mentioned here no longer exist. Kept as evidence of the evaluation that led to rejecting committed codegen, not as a reference for the current structure.
 
 ## 1. Scope of the Cursor plan
 

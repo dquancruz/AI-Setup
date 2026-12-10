@@ -1,6 +1,6 @@
 # Restructure — before vs. after (2026-06)
 
-> **📜 Historical record.** The "after" state this document describes (`shared/` + `tools/claude/`) was itself later replaced by `registry/` in Fase 1 of [`docs/AI-SETUP-PLAN-v2.md`](AI-SETUP-PLAN-v2.md) (commit `25476d0`). It's kept for the design lesson it documents (don't version per-tool generated trees), which is still valid and was generalized into the current plan — not for its paths, which no longer exist.
+> **📜 Historical record.** The "after" state this document describes (`shared/` + `tools/claude/`) was itself later replaced by `registry/` in Fase 1 of [`docs/AI-SETUP-PLAN-v2.md`](../plans/AI-SETUP-PLAN-v2.md) (commit `25476d0`). It's kept for the design lesson it documents (don't version per-tool generated trees), which is still valid and was generalized into the current plan — not for its paths, which no longer exist.
 
 A comparison of what changed when the repo was reorganized toward `shared/` + `tools/claude/`. Full context on why is in `plan.md` (note at the top) and in the commit history; this document is just the before/after snapshot.
 

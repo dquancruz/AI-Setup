@@ -25,7 +25,7 @@ This repo is designed so that **Claude Code, Cursor, GitHub Copilot, Antigravity
 ## Verification log
 
 Every claim above should trace to a dated, sourced check here — added as
-part of Fase 1 (`update-plan-aug-2026.md`) after `docs/AUDIT-v3.md` found
+part of Fase 1 (`update-plan-aug-2026.md`) after `docs/history/AUDIT-v3.md` found
 the table had **no verification dates at all** before this Fase, on
 anything. This log doesn't yet cover every cell (see "Not yet
 re-verified" below) — it covers what Fase 1 itself re-checked, plus this

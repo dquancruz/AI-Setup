@@ -1,6 +1,6 @@
 # PLAN.md — Migration to a Portable Multi-Tool Setup
 
-> **📜 Superseded.** This plan has already been executed (Fases 1-4, see commits `090861a`..`420809b`) and was replaced by [`docs/AI-SETUP-PLAN-v2.md`](docs/AI-SETUP-PLAN-v2.md), which picks up the multi-tool architecture with the `registry/` + `tools/*/capabilities.yaml` design actually implemented. This file is kept unedited as a historical record of the original decision — for the current state and roadmap, see `docs/AI-SETUP-PLAN-v2.md` and `README.md`.
+> **📜 Superseded.** This plan has already been executed (Fases 1-4, see commits `090861a`..`420809b`) and was replaced by [`docs/plans/AI-SETUP-PLAN-v2.md`](../plans/AI-SETUP-PLAN-v2.md), which picks up the multi-tool architecture with the `registry/` + `tools/*/capabilities.yaml` design actually implemented. This file is kept unedited as a historical record of the original decision — for the current state and roadmap, see `docs/plans/AI-SETUP-PLAN-v2.md` and `README.md`.
 
 > **For:** Claude Code
 > **Repo:** `claude-automation-setup`

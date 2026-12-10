@@ -1,6 +1,6 @@
 # AI-Setup
 
-Portable automation setup for Claude Code and compatible tools (Cursor, GitHub Copilot, Gemini CLI, Codex). Includes 13 agents, 12 skills, automation scripts, and git hooks that turn feature descriptions into Jira tickets, commits, PRs, and releases. Installable as opt-in Claude Code plugins — `/plugin marketplace add dquancruz/AI-Setup` — see "Installing agents & skills" below.
+Portable automation setup for Claude Code and compatible tools (Cursor, GitHub Copilot, Gemini CLI, Codex). Includes 13 agents, 13 skills, automation scripts, and git hooks that turn feature descriptions into Jira tickets, commits, PRs, and releases. Installable as opt-in Claude Code plugins — `/plugin marketplace add dquancruz/AI-Setup` — see "Installing agents & skills" below.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ AI-Setup/
 ├── setup-repo.sh                 # Distributes the rest of registry/ → the target repo (PER-REPO)
 ├── registry/                     # SSOT — edited once, no duplication
 │   ├── agents/                   # 13 canonical agents             → GLOBAL
-│   ├── skills/                   # 12 skills (folder/SKILL.md)     → GLOBAL
+│   ├── skills/                   # 13 skills (folder/SKILL.md)     → GLOBAL
 │   ├── packs.yaml                # Groups agents/skills into opt-in plugin packs (Fase 3)
 │   ├── scripts/                  # auto-commit.js, auto-pr.js, etc → PER-REPO
 │   ├── rules/                    # Path-scoped rules by domain     → PER-REPO
@@ -25,7 +25,8 @@ AI-Setup/
 │   ├── cursor/                   # registry/rules → .cursor/rules/*.mdc, agents → Custom Modes
 │   └── copilot/                  # registry/* condensed → .github/copilot-instructions.md
 ├── lib/                          # Shared condensation engine (condense.mjs)
-├── docs/                         # Reference guides + plans (some historical, marked as such)
+├── docs/                         # Guides; plans/ (roadmap), history/ (snapshots), archive/ (retired code) — see docs/README.md
+├── AGENTS.md                     # Instructions for AI agents working on THIS repo (CLAUDE.md imports it)
 ├── CHANGELOG.md                  # Repo history
 ├── README.md
 └── USAGE.md                      # Usage and installation guide
@@ -55,7 +56,7 @@ ARE committed to this repo (see `build-plugins.sh`'s header comment for why: Git
 `/plugin marketplace add` reads static files at a git ref, there's no build step in that flow).
 CI regenerates and diffs them on every push, so `plugins/` can't drift from `registry/`.
 
-`install.sh` (copies all 13 agents + all 12 skills unconditionally to `~/.claude/`, with
+`install.sh` (copies all 13 agents + all 13 skills unconditionally to `~/.claude/`, with
 timestamped backups) still works and is kept for one cycle, but is deprecated in favor of the
 above — see `USAGE.md` for the full migration.
 
@@ -93,7 +94,7 @@ An edit to `AGENTS.md` shows up in Claude Code and Gemini CLI immediately (both 
 
 ## Portability by layer
 
-Source of truth: `tools/*/capabilities.yaml` (one per tool with a real adapter). Gemini CLI and Codex today only get the instructions layer rendered by this repo (they read `AGENTS.md` natively, or via `GEMINI.md`'s `@AGENTS.md` import for Gemini CLI) — there's no `tools/gemini/` or `tools/codex/` yet; adding one is the pending Fase 5 in `docs/AI-SETUP-PLAN-v2.md`. Every cell below has a verification date + source in `docs/tool-compatibility.md`.
+Source of truth: `tools/*/capabilities.yaml` (one per tool with a real adapter). Gemini CLI and Codex today only get the instructions layer rendered by this repo (they read `AGENTS.md` natively, or via `GEMINI.md`'s `@AGENTS.md` import for Gemini CLI) — there's no `tools/gemini/` or `tools/codex/` yet; adding one is the pending Fase 5 in `docs/plans/AI-SETUP-PLAN-v2.md`. Every cell below has a verification date + source in `docs/tool-compatibility.md`.
 
 | Layer | Claude Code | Cursor | Copilot | Gemini CLI | Codex |
 |------|:-----------:|:------:|:-------:|:----------:|:-----:|
@@ -122,12 +123,13 @@ Source of truth: `tools/*/capabilities.yaml` (one per tool with a real adapter).
 | `security-expert` | Deep AppSec (auth, crypto, IAM, secrets) |
 | `documentation-generator` | Docs + semantic versioning + GitHub Releases |
 
-## The 12 Skills
+## The 13 Skills
 
 | Skill | Domain |
 |-------|---------|
 | `auto-commit` | Conventional Commits |
 | `pr-formatter` | PR format (the project's own standard) |
+| `pr-review-gate` | Pre-PR quality gate with the external reviewer's rubric, and batch-fixing of review comments |
 | `semantic-versioning` | SemVer + CHANGELOG + releases |
 | `iot-backend` | IoT / Raspberry Pi |
 | `auto-pr` | Automatic PR creation |
@@ -141,19 +143,16 @@ Source of truth: `tools/*/capabilities.yaml` (one per tool with a real adapter).
 
 ## Documentation
 
-- **Usage and installation guide** → [`USAGE.md`](USAGE.md)
-- **Contributing** → [`CONTRIBUTING.md`](CONTRIBUTING.md)
+Start at [`docs/README.md`](docs/README.md): it lists every document, says which ones describe the repo as it is today and which are history, and keeps the **current status and what's next** in one place.
+
+- **Usage and installation** → [`USAGE.md`](USAGE.md)
+- **Contributing** (edit `registry/`, never the generated output) → [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Instructions for AI agents working on this repo** → [`AGENTS.md`](AGENTS.md)
 - **Repo change history** → [`CHANGELOG.md`](CHANGELOG.md)
-- **Active roadmap (multi-tool architecture)** → [`docs/AI-SETUP-PLAN-v2.md`](docs/AI-SETUP-PLAN-v2.md) — Fases 1-4 done, 5-6 pending
-- **Cross-tool compatibility** → [`docs/tool-compatibility.md`](docs/tool-compatibility.md)
+- **Cross-tool compatibility** (with verification dates) → [`docs/tool-compatibility.md`](docs/tool-compatibility.md)
 - **Context budget** → [`docs/context-budget.md`](docs/context-budget.md)
 - **GitHub Actions** → [`docs/GITHUB-ACTIONS-SETUP.md`](docs/GITHUB-ACTIONS-SETUP.md)
-- **MCP configuration** → [`docs/MCPS-configuracion-completa.md`](docs/MCPS-configuracion-completa.md) _(historical — see the note at the top of the file)_
-- **Git Hooks** → native, via `.githooks/` + `core.hooksPath` (Fase 4.1) — see `registry/templates/githooks/`; the old Husky-based walkthrough is [`docs/HOOKS-husky-complete.md`](docs/HOOKS-husky-complete.md) _(historical — see the note at the top of the file, and `docs/archive/husky/NOTE.md` for why it was retired)_
-- **Original Nivel 3 setup** → [`docs/SETUP-COMPLETO-NIVEL-3.md`](docs/SETUP-COMPLETO-NIVEL-3.md) _(historical — see the note at the top of the file)_
-- **Original Nivel 3 index** → [`docs/INDICE-FINAL-NIVEL-3.md`](docs/INDICE-FINAL-NIVEL-3.md) _(historical — see the note at the top of the file)_
-- **2026-06 restructure** → [`docs/RESTRUCTURE-2026-06.md`](docs/RESTRUCTURE-2026-06.md) _(historical)_
-- **2026-07 plan vs. reality** → [`docs/PLAN-VS-REALIDAD-2026-07.md`](docs/PLAN-VS-REALIDAD-2026-07.md) _(historical, a snapshot of a specific moment)_
+- **Plans** → [`docs/plans/`](docs/plans/) — **History** → [`docs/history/`](docs/history/)
 
 ## License
 
