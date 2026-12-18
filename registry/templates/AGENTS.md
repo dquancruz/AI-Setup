@@ -36,6 +36,9 @@ Subagents live in `~/.claude/agents/`. On other tools, replicate the flow manual
 ```
 What do you need?
 - Design architecture / decide the approach      → solutions-expert
+- Solve a specific problem with live web sources → web-researcher
+- Extract functions/business logic from code      → code-researcher
+- Challenge another agent's claims                → devils-advocate
 - Generate a Jira ticket hierarchy               → ticket-orchestrator
 - Backend API (NestJS/FastAPI/Mongo)              → backend-expert
 - IoT backend (Raspberry Pi/GPIO/edge)            → iot-backend-expert
@@ -52,6 +55,9 @@ What do you need?
 
 Typical pipeline: solutions-expert → (backend|frontend) → test-engineer → code-reviewer-pro → pr-manager.
 
+Research loop: (web-researcher|code-researcher|any agent) → devils-advocate → back to the author with its objections → devils-advocate again, max 3 rounds. Pass it the full output and the original request. If it's still open after round 3, show the user both positions.
+
+> `devils-advocate` = verifies claims (research, designs, diagnoses, "it's done") when being wrong is expensive; skip it for trivial work. It doesn't replace code-reviewer-pro, which reviews diffs.
 > `test-engineer` = coverage and test quality for the code backend/frontend/iot-backend-expert just wrote (always, before general review).
 > `code-reviewer-pro` = general review with light scanning (always).
 > `security-expert` = deep escalation: only when it touches auth, sensitive data, crypto, secrets, network, or IaC.

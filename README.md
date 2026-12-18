@@ -1,6 +1,6 @@
 # AI-Setup
 
-Portable automation setup for Claude Code and compatible tools (Cursor, GitHub Copilot, Gemini CLI, Codex). Includes 13 agents, 12 skills, automation scripts, and git hooks that turn feature descriptions into Jira tickets, commits, PRs, and releases. Installable as opt-in Claude Code plugins — `/plugin marketplace add dquancruz/AI-Setup` — see "Installing agents & skills" below.
+Portable automation setup for Claude Code and compatible tools (Cursor, GitHub Copilot, Gemini CLI, Codex). Includes 16 agents, 12 skills, automation scripts, and git hooks that turn feature descriptions into Jira tickets, commits, PRs, and releases. Installable as opt-in Claude Code plugins — `/plugin marketplace add dquancruz/AI-Setup` — see "Installing agents & skills" below.
 
 ## Architecture
 
@@ -55,7 +55,7 @@ ARE committed to this repo (see `build-plugins.sh`'s header comment for why: Git
 `/plugin marketplace add` reads static files at a git ref, there's no build step in that flow).
 CI regenerates and diffs them on every push, so `plugins/` can't drift from `registry/`.
 
-`install.sh` (copies all 13 agents + all 12 skills unconditionally to `~/.claude/`, with
+`install.sh` (copies all 16 agents + all 12 skills unconditionally to `~/.claude/`, with
 timestamped backups) still works and is kept for one cycle, but is deprecated in favor of the
 above — see `USAGE.md` for the full migration.
 
@@ -104,12 +104,15 @@ Source of truth: `tools/*/capabilities.yaml` (one per tool with a real adapter).
 | Hooks | ✅ native (`PreToolUse`/`PostToolUse`) | ✅ bridged (`.cursor/hooks.json` + `hook-to-cursor.sh`, since Cursor 1.7) | ❌ no equivalent | ❌ no equivalent | ❌ no equivalent |
 | MCP | ✅ native `.mcp.json` | ✅ native `.cursor/mcp.json` | 🟡 partial (varies by surface) | ❌ no adapter | ❌ no adapter |
 
-## The 13 Agents
+## The 16 Agents
 
 | Agent | Specialization |
 |--------|----------------|
 | `agent-orchestrator` | Master orchestrator — entry point for full features |
 | `solutions-expert` | System architecture and design |
+| `web-researcher` | Sourced internet research for specific problems |
+| `code-researcher` | Extracts functions and business logic from existing code |
+| `devils-advocate` | Tries to refute other agents' claims until they hold up |
 | `ticket-orchestrator` | Jira hierarchy (Epic → Story → Task) |
 | `backend-expert` | NestJS / FastAPI / MongoDB |
 | `iot-backend-expert` | Raspberry Pi / GPIO / edge computing |

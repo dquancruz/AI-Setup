@@ -1,7 +1,7 @@
 {
   "name": "ai-setup-core",
-  "description": "Core orchestration, review, testing, and release agents used on every project.",
-  "version": "0.1.0",
+  "description": "Core orchestration, research, verification, review, testing, and release agents used on every project.",
+  "version": "0.2.0",
   "author": {
     "name": "Daniel Quan"
   }

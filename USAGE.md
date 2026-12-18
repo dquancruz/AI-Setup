@@ -46,7 +46,7 @@ chmod +x install.sh setup-repo.sh
 ```
 
 `install.sh` copies to `~/.claude/` (**global** scope — once per machine, serves any project):
-- `registry/agents/*` → `~/.claude/agents/` (13 agents)
+- `registry/agents/*` → `~/.claude/agents/` (16 agents)
 - `registry/skills/*/` → `~/.claude/skills/` (12 skills in folder format)
 
 See the "What goes where" table in [`README.md`](README.md) for the full mapping of each `registry/` folder.
@@ -200,6 +200,9 @@ See the repo's `AGENTS.md` for the full decision tree.
 |--------|---------------|
 | `agent-orchestrator` | Entry point for full features |
 | `solutions-expert` | Solution architecture and design |
+| `web-researcher` | Solve a specific problem from live web sources |
+| `code-researcher` | Extract functions/business logic from existing code |
+| `devils-advocate` | Challenge another agent's claims (max 3 rounds) |
 | `ticket-orchestrator` | Generate Jira hierarchy |
 | `backend-expert` | NestJS/FastAPI/MongoDB APIs |
 | `iot-backend-expert` | Raspberry Pi/GPIO/edge |
@@ -235,7 +238,7 @@ See the repo's `AGENTS.md` for the full decision tree.
 # Install agents/skills — pick ONE:
 /plugin marketplace add dquancruz/AI-Setup   # then, inside Claude Code:
 /plugin install ai-setup-core@ai-setup       # + other packs as needed (preferred)
-./install.sh                                 # all 13 agents + 12 skills, deprecated
+./install.sh                                 # all 16 agents + 12 skills, deprecated
 
 # Repo setup (from the root of the target project) — also handles
 # cross-tool portability (CLAUDE.md, GEMINI.md, .cursor/mcp.json,

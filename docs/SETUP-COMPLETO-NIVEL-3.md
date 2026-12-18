@@ -1,6 +1,6 @@
 # 🚀 FULL SETUP: NIVEL 3 TOTAL AUTOMATION
 
-> **📜 Historical.** From the original "Nivel 3" build session (2026-06-04). Counts and paths are outdated (the repo now has 13 agents, 12 skills, and lives under `registry/` — see `README.md`); the step-by-step setup logic is still largely valid.
+> **📜 Historical.** From the original "Nivel 3" build session (2026-06-04). Counts and paths are outdated (the repo now has 16 agents, 12 skills, and lives under `registry/` — see `README.md`); the step-by-step setup logic is still largely valid.
 
 ---
 

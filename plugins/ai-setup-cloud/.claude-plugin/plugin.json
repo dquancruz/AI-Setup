@@ -1,7 +1,7 @@
 {
   "name": "ai-setup-cloud",
   "description": "AWS cloud architecture and CDK infrastructure-as-code.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Daniel Quan"
   }
