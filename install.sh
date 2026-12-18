@@ -9,7 +9,7 @@
 # DEPRECATED (Fase 3, update-plan-aug-2026.md): still fully functional and
 # kept for one cycle, but the Claude Code plugin flow below is preferred —
 # it installs only the agent/skill packs a project actually needs (see
-# registry/packs.yaml) instead of all 13 agents unconditionally, and stays
+# registry/packs.yaml) instead of all 16 agents unconditionally, and stays
 # in sync automatically instead of needing a re-run + timestamped backup
 # every time registry/ changes. See USAGE.md's "Installing via the plugin
 # marketplace" section for the full migration.
@@ -32,7 +32,7 @@ echo "  1. /plugin marketplace add dquancruz/AI-Setup"
 echo "  2. /plugin install ai-setup-core@ai-setup   (+ ai-setup-backend, -cloud,"
 echo "     -frontend, -iot, -security, -jira as needed — see registry/packs.yaml)"
 echo "  install.sh still works and will keep working for this cycle, but"
-echo "  installs all 13 agents unconditionally and needs a manual re-run (with"
+echo "  installs all 16 agents unconditionally and needs a manual re-run (with"
 echo "  a timestamped backup) every time registry/ changes. See USAGE.md."
 echo ""
 

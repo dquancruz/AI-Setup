@@ -1,6 +1,6 @@
 # 📚 FINAL INDEX: NIVEL 3 COMPLETE (TOTAL AUTOMATION)
 
-> **📜 Historical.** From the original "Nivel 3" build session — the file/agent/skill counts below are outdated (the repo now has 13 agents and 12 skills; see `README.md` and `CHANGELOG.md` for the current state).
+> **📜 Historical.** From the original "Nivel 3" build session — the file/agent/skill counts below are outdated (the repo now has 16 agents and 12 skills; see `README.md` and `CHANGELOG.md` for the current state).
 
 **Date:** 2026-06-04
 **Version:** 3.0 - Fully Autonomous

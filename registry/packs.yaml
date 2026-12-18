@@ -29,10 +29,13 @@
 # Fase 5 lands.
 
 ai-setup-core:
-  description: "Core orchestration, review, testing, and release agents used on every project."
+  description: "Core orchestration, research, verification, review, testing, and release agents used on every project."
   agents:
     - agent-orchestrator
     - solutions-expert
+    - web-researcher
+    - code-researcher
+    - devils-advocate
     - code-reviewer-pro
     - test-engineer
     - pr-manager

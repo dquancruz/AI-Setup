@@ -1,7 +1,7 @@
 {
   "name": "ai-setup-backend",
   "description": "Backend implementation for NestJS, FastAPI, Node.js, Python, and MongoDB.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Daniel Quan"
   }

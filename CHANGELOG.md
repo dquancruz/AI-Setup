@@ -4,6 +4,13 @@ History of `AI-Setup` itself (formerly `claude-automation-setup`) — how this t
 
 No version tags exist yet (this repo isn't published/versioned independently), so entries are grouped by milestone rather than SemVer release.
 
+## 2026-12-18 — Research and verification agents
+
+- Added three agents to `ai-setup-core` (13 → 16): `web-researcher` (answers specific problems from live sources, not model memory), `code-researcher` (extracts functions and business logic from existing code, with `file:line`), and `devils-advocate` (tries to refute any other agent's claims, max 3 rounds before escalating to the user).
+- The two researchers label claims `VERIFIED` / `INFERRED` with ids (`C1`, `C2`…), which `devils-advocate` checks one by one. `web-researcher` has no Bash or write tools on purpose: it reads untrusted pages.
+- Bumped the plugin version to 0.2.0 so existing installs can pick the new agents up.
+- `registry/templates/AGENTS.md`: added the three to the decision tree, plus the research loop.
+
 ## 2026-08-25 — Fase 3 of `update-plan-aug-2026.md`: packaged as a Claude Code plugin marketplace
 
 - **This repo is now a Claude Code plugin marketplace**: `.claude-plugin/marketplace.json` + `plugins/<pack>/` let anyone run `/plugin marketplace add dquancruz/AI-Setup` then `/plugin install ai-setup-core@ai-setup` instead of `git clone` + `install.sh`. Split the 13 agents / 12 skills into 7 opt-in packs (`ai-setup-core`, `-backend`, `-cloud`, `-frontend`, `-iot`, `-security`, `-jira`) per `registry/packs.yaml`, so a project that never touches IoT or 3D doesn't pay the context-budget cost of `iot-backend-expert` or `immersive-3d`.

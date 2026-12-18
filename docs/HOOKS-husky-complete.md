@@ -1,6 +1,6 @@
 # 🪝 HOOKS: FULL AUTOMATION
 
-> **📜 Historical.** From the original "Nivel 3" build session (2026-06-04). Agent/skill counts elsewhere in the repo have since changed (now 13 agents, 12 skills — see `README.md`); the hook walkthrough itself is still accurate.
+> **📜 Historical.** From the original "Nivel 3" build session (2026-06-04). Agent/skill counts elsewhere in the repo have since changed (now 16 agents, 12 skills — see `README.md`); the hook walkthrough itself is still accurate.
 
 ---
 
