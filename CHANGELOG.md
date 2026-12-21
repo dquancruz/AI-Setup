@@ -4,6 +4,15 @@ History of `AI-Setup` itself (formerly `claude-automation-setup`) — how this t
 
 No version tags exist yet (this repo isn't published/versioned independently), so entries are grouped by milestone rather than SemVer release.
 
+## 2026-12-21 — `aws-architect` refreshed for the post-re:Invent 2026 AWS
+
+- Rewrote `aws-architect` around live sources instead of model memory: it now uses the AWS MCP Server / Agent Toolkit for AWS (`aws-core` plugin) first — search `agent_skills`, load the matching AWS skill, read current docs — and falls back to WebFetch on AWS docs, then `web-researcher`. Every limit, price, or availability claim needs a source and date.
+- Tools: added `WebSearch`, `WebFetch`, `Skill`, and the AWS MCP Server tools (`mcp__aws-mcp__*` for a manual install, `mcp__plugin_aws-core_aws-mcp__*` for the plugin). Listing `tools` explicitly hides MCP tools from a subagent unless they're named.
+- Made it explicitly read-only on AWS (no mutating calls, no reading secret values) and added a fixed output format, GA/preview labeling, a "lowest-ops option first" rule, and handoff to `devils-advocate` for expensive designs.
+- Fixed "three pillars" → the six Well-Architected pillars (framework updated 2026-11-16).
+- Added dated landscape notes (verified 2026-12-21): Lambda form factors (Event/Web Functions, MicroVMs, durable functions, Managed Instances, 30-minute timeout), ECS Express Mode, the new Amplify, Aurora DSQL, S3 Vectors/Tables, S3 Intelligent-Tiering as default class, CloudFormation/CDK managed proactive controls, IAM agent identity (preview), the credit-based Free Tier, Graviton5. The agent re-checks them if they're older than 3 months.
+- Bumped the plugin version to 0.3.0.
+
 ## 2026-12-18 — Research and verification agents
 
 - Added three agents to `ai-setup-core` (13 → 16): `web-researcher` (answers specific problems from live sources, not model memory), `code-researcher` (extracts functions and business logic from existing code, with `file:line`), and `devils-advocate` (tries to refute any other agent's claims, max 3 rounds before escalating to the user).

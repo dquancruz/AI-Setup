@@ -205,7 +205,7 @@ if errors:
     sys.exit(1)
 
 # --- Generate each plugin --------------------------------------------------
-PLUGIN_VERSION = "0.2.0"  # bump whenever plugin content changes, or installed copies may not update
+PLUGIN_VERSION = "0.3.0"  # bump whenever plugin content changes, or installed copies may not update
 
 marketplace_entries = []
 for pack_name in sorted(packs.keys()):
