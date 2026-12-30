@@ -11,7 +11,7 @@ AI-Setup/
 ├── install.sh                    # DEPRECATED — cp registry/agents + registry/skills → ~/.claude/ (GLOBAL)
 ├── setup-repo.sh                 # Distributes the rest of registry/ → the target repo (PER-REPO)
 ├── registry/                     # SSOT — edited once, no duplication
-│   ├── agents/                   # 13 canonical agents             → GLOBAL
+│   ├── agents/                   # 16 canonical agents             → GLOBAL
 │   ├── skills/                   # 15 skills (folder/SKILL.md)     → GLOBAL
 │   ├── packs.yaml                # Groups agents/skills into opt-in plugin packs (Fase 3)
 │   ├── scripts/                  # auto-commit.js, auto-pr.js, etc → PER-REPO

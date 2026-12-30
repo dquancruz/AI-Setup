@@ -35,7 +35,7 @@ to do with Claude Code's plugin system.
 
 ## Initial installation (once) — `install.sh` (deprecated)
 
-Kept working for one cycle for anyone not yet on the plugin flow above. Installs **all 13
+Kept working for one cycle for anyone not yet on the plugin flow above. Installs **all 16
 agents and all 15 skills unconditionally** — no per-project opt-in — and every re-run creates a
 new timestamped backup of whatever was there before instead of just staying in sync.
 
