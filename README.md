@@ -1,6 +1,6 @@
 # AI-Setup
 
-Portable automation setup for Claude Code and compatible tools (Cursor, GitHub Copilot, Gemini CLI, Codex). Includes 16 agents, 12 skills, automation scripts, and git hooks that turn feature descriptions into Jira tickets, commits, PRs, and releases. Installable as opt-in Claude Code plugins — `/plugin marketplace add dquancruz/AI-Setup` — see "Installing agents & skills" below.
+Portable automation setup for Claude Code and compatible tools (Cursor, GitHub Copilot, Gemini CLI, Codex). Includes 16 agents, 15 skills, automation scripts, and git hooks that turn feature descriptions into Jira tickets, commits, PRs, and releases. Installable as opt-in Claude Code plugins — `/plugin marketplace add dquancruz/AI-Setup` — see "Installing agents & skills" below.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ AI-Setup/
 ├── setup-repo.sh                 # Distributes the rest of registry/ → the target repo (PER-REPO)
 ├── registry/                     # SSOT — edited once, no duplication
 │   ├── agents/                   # 13 canonical agents             → GLOBAL
-│   ├── skills/                   # 12 skills (folder/SKILL.md)     → GLOBAL
+│   ├── skills/                   # 15 skills (folder/SKILL.md)     → GLOBAL
 │   ├── packs.yaml                # Groups agents/skills into opt-in plugin packs (Fase 3)
 │   ├── scripts/                  # auto-commit.js, auto-pr.js, etc → PER-REPO
 │   ├── rules/                    # Path-scoped rules by domain     → PER-REPO
@@ -44,7 +44,7 @@ The preferred way to get agents and skills into Claude Code is the plugin market
 `ai-setup-core` covers the agents/skills every project wants (orchestrator, review, testing,
 commits, PRs, releases). Install only the extra packs a given project actually needs —
 `ai-setup-backend`, `ai-setup-cloud`, `ai-setup-frontend`, `ai-setup-iot`, `ai-setup-security`,
-`ai-setup-jira` — see `registry/packs.yaml` for exactly what's in each. This is the fix for a
+`ai-setup-jira`, `ai-setup-visual` — see `registry/packs.yaml` for exactly what's in each. This is the fix for a
 real cost the old monolithic install had: pulling in `iot-backend-expert` or `immersive-3d` on a
 project that never touches hardware or 3D burns context budget for zero benefit.
 
@@ -55,7 +55,7 @@ ARE committed to this repo (see `build-plugins.sh`'s header comment for why: Git
 `/plugin marketplace add` reads static files at a git ref, there's no build step in that flow).
 CI regenerates and diffs them on every push, so `plugins/` can't drift from `registry/`.
 
-`install.sh` (copies all 16 agents + all 12 skills unconditionally to `~/.claude/`, with
+`install.sh` (copies all 16 agents + all 15 skills unconditionally to `~/.claude/`, with
 timestamped backups) still works and is kept for one cycle, but is deprecated in favor of the
 above — see `USAGE.md` for the full migration.
 
@@ -125,12 +125,13 @@ Source of truth: `tools/*/capabilities.yaml` (one per tool with a real adapter).
 | `security-expert` | Deep AppSec (auth, crypto, IAM, secrets) |
 | `documentation-generator` | Docs + semantic versioning + GitHub Releases |
 
-## The 12 Skills
+## The 15 Skills
 
 | Skill | Domain |
 |-------|---------|
 | `auto-commit` | Conventional Commits |
 | `pr-formatter` | PR format (the project's own standard) |
+| `pr-review-gate` | Severity contract that decides when a PR is done |
 | `semantic-versioning` | SemVer + CHANGELOG + releases |
 | `iot-backend` | IoT / Raspberry Pi |
 | `auto-pr` | Automatic PR creation |
@@ -141,6 +142,8 @@ Source of truth: `tools/*/capabilities.yaml` (one per tool with a real adapter).
 | `secure-coding` | OWASP Top 10 by stack |
 | `cloud-iac-security` | CDK / AWS security |
 | `local-docs` | `.local-docs/` format + update rules (plan, architecture, security gaps, decisions) |
+| `handmade-images` | Images with a real technique (pencil, cartoon, riso, linocut...) instead of the AI look |
+| `handmade-videos` | Animations that move like handmade ones (cut paper, cartoon, pencil...) |
 
 ## Documentation
 

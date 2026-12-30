@@ -21,6 +21,7 @@ PRs, releases). Add whichever other packs a given project actually touches:
 | `ai-setup-iot` | `iot-backend-expert` + `iot-backend` |
 | `ai-setup-security` | `security-expert` + `threat-modeling`, `secure-coding` |
 | `ai-setup-jira` | `ticket-orchestrator` + `jira-integration` |
+| `ai-setup-visual` | `handmade-images`, `handmade-videos` |
 
 Install with `/plugin install <pack>@ai-setup` for each one you need. See `registry/packs.yaml`
 for the exact agent/skill contents of every pack — it's the source `tools/claude/build-plugins.sh`
@@ -35,7 +36,7 @@ to do with Claude Code's plugin system.
 ## Initial installation (once) — `install.sh` (deprecated)
 
 Kept working for one cycle for anyone not yet on the plugin flow above. Installs **all 13
-agents and all 12 skills unconditionally** — no per-project opt-in — and every re-run creates a
+agents and all 15 skills unconditionally** — no per-project opt-in — and every re-run creates a
 new timestamped backup of whatever was there before instead of just staying in sync.
 
 ```bash
@@ -47,7 +48,7 @@ chmod +x install.sh setup-repo.sh
 
 `install.sh` copies to `~/.claude/` (**global** scope — once per machine, serves any project):
 - `registry/agents/*` → `~/.claude/agents/` (16 agents)
-- `registry/skills/*/` → `~/.claude/skills/` (12 skills in folder format)
+- `registry/skills/*/` → `~/.claude/skills/` (15 skills in folder format)
 
 See the "What goes where" table in [`README.md`](README.md) for the full mapping of each `registry/` folder.
 
@@ -221,6 +222,7 @@ See the repo's `AGENTS.md` for the full decision tree.
 |-------|---------------|
 | `auto-commit` | Committing with Conventional Commits |
 | `pr-formatter` | Formatting PR descriptions |
+| `pr-review-gate` | Reviewing a PR, or answering its review |
 | `semantic-versioning` | Version bumps and releases |
 | `iot-backend` | Hardware/GPIO/edge code |
 | `auto-pr` | Creating PRs automatically |
@@ -231,6 +233,8 @@ See the repo's `AGENTS.md` for the full decision tree.
 | `secure-coding` | OWASP Top 10 by stack |
 | `cloud-iac-security` | Security in CDK/AWS |
 | `local-docs` | `.local-docs/` format + update rules |
+| `handmade-images` | Illustrations, characters, posters, covers |
+| `handmade-videos` | Animations, intros, reels |
 
 ## Quick command reference
 
@@ -238,7 +242,7 @@ See the repo's `AGENTS.md` for the full decision tree.
 # Install agents/skills — pick ONE:
 /plugin marketplace add dquancruz/AI-Setup   # then, inside Claude Code:
 /plugin install ai-setup-core@ai-setup       # + other packs as needed (preferred)
-./install.sh                                 # all 16 agents + 12 skills, deprecated
+./install.sh                                 # all 16 agents + 15 skills, deprecated
 
 # Repo setup (from the root of the target project) — also handles
 # cross-tool portability (CLAUDE.md, GEMINI.md, .cursor/mcp.json,
