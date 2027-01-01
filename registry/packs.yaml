@@ -91,3 +91,10 @@ ai-setup-jira:
     - ticket-orchestrator
   skills:
     - jira-integration
+
+ai-setup-visual:
+  description: "Images and animations that look handmade, built on real techniques instead of the usual AI look."
+  agents: []
+  skills:
+    - handmade-images
+    - handmade-videos

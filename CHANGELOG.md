@@ -4,6 +4,13 @@ History of `AI-Setup` itself (formerly `claude-automation-setup`) — how this t
 
 No version tags exist yet (this repo isn't published/versioned independently), so entries are grouped by milestone rather than SemVer release.
 
+## 2026-12-29 — `ai-setup-visual` pack
+
+- Added two skills (13 → 15): `handmade-images` (12 physical techniques with the limits of each material, what gives AI away, and tested Python functions) and `handmade-videos` (9 animation techniques with their frame rate, acting and movement rules).
+- They come in a new opt-in pack, `ai-setup-visual`, so projects that make no images do not pay their context cost. Their code needs Python with numpy, scipy and Pillow, and ffmpeg for video.
+- Bumped the plugin version to 0.4.0 (0.3.0 is taken by the `aws-architect` refresh).
+- Docs: corrected the skill count, which had left out `pr-review-gate`.
+
 ## 2026-12-18 — Research and verification agents
 
 - Added three agents to `ai-setup-core` (13 → 16): `web-researcher` (answers specific problems from live sources, not model memory), `code-researcher` (extracts functions and business logic from existing code, with `file:line`), and `devils-advocate` (tries to refute any other agent's claims, max 3 rounds before escalating to the user).

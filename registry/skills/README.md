@@ -17,7 +17,10 @@ registry/skills/
 ├── threat-modeling/SKILL.md
 ├── secure-coding/SKILL.md
 ├── cloud-iac-security/SKILL.md
-└── local-docs/SKILL.md
+├── pr-review-gate/SKILL.md
+├── local-docs/SKILL.md
+├── handmade-images/SKILL.md
+└── handmade-videos/SKILL.md
 ```
 
 ## Installation (Claude Code)
